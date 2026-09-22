@@ -8,97 +8,123 @@
 <style>
   body {
     font-family: 'Segoe UI', Arial, sans-serif;
-     background: 
-    url('images/pexels-kalistro666-33984196.jpg');
+    /* 🟢 Added a dark tint over your image so white form text stays perfectly readable */
+    background: 
+      linear-gradient(135deg, rgba(6, 11, 19, 0.8) 0%, rgba(11, 15, 25, 0.85) 100%),
+      url('images/pexels-kalistro666-33984196.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
     min-height: 100vh;
-    
+    color: #ffffff;
   }
 
   .top-bar {
-    background: black;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
 
-  .top-bar a { color: white; text-decoration: none; }
+  .top-bar a { color: #00f2ff; text-decoration: none; font-weight: 500; }
+  .top-bar a:hover { text-decoration: underline; }
 
-  .page-hero {
-    padding: 60px 0 20px;
-    text-align: center;
-    color: #1b6ca8;
+  .section-title-cursive {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 3rem;
   }
 </style>
 </head>
 <body>
 
-<div class="top-bar py-3">
+<!-- TOP RETURN ROAD MENU HEADER -->
+<div class="top-bar py-3 sticky-top">
   <div class="container">
-    <a href="index.html">&larr; Back to Green Valley Academy</a>
+    <a href="index.html">&larr; Back to Green Valley Academy Home</a>
   </div>
 </div>
 
-<div class="page-hero">
-  <h1 class="fw-bold">Admissions Are Open</h1>
-  <p class=" text-white ">Apply now and give your child a strong academic foundation.</p>
+<!-- HERO HEADER -->
+<div class="container pt-5 text-center">
+  <h1 class="fw-bold text-success section-title-cursive">Admissions Are Open</h1>
+  <p class="text-white-50 lead mt-2">Apply now and give your child a strong academic foundation.</p>
 </div>
 
 <div class="container py-4">
-  <div class="row align-items-start g-5 justify-content-center">
-    <div class="col-md-5">
-      <div class="card shadow-sm p-4 border-0">
-        <h5 style="color:#1b6ca8;">Why Choose Us?</h5>
-        <ul class="text-muted mb-0">
-          <li>Qualified teachers</li>
-          <li>Computer lessons</li>
-          <li>Safe learning environment</li>
-          <li>Sports and clubs</li>
+  <div class="row align-items-stretch g-4 justify-content-center">
+    
+    <!-- LEFT COMPONENT: WHY CHOOSE US GLASS PANEL -->
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm p-4 border-secondary text-white" 
+           style="background-color: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.2);">
+        <h5 class="fw-bold text-success mb-3">Why Choose Us?</h5>
+        <ul class="text-white-50 ps-3">
+          <li class="mb-2">Qualified professional teachers</li>
+          <li class="mb-2">Hands-on computer literacy lessons</li>
+          <li class="mb-2">Safe, secure learning environment</li>
+          <li>Active sports leagues and creative clubs</li>
         </ul>
       </div>
     </div>
 
+    <!-- RIGHT COMPONENT: PREMIUM GLASS REGISTRATION FORM PANEL -->
     <div class="col-md-6">
-      <div class="card shadow-sm p-4 border-0">
-        <h3 class="fw-bold mb-4" style="color:#1b6ca8;">Admission Form</h3>
+      <div class="card shadow-sm p-4 border-secondary text-white" 
+           style="background-color: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.2);">
+        
+        <!-- 🟢 Combined your double style bug into one clean heading look -->
+        <h3 class="fw-bold mb-4 text-success" style="font-family: 'Brush Script MT', cursive; font-size: 2.6rem;">Admission Form</h3>
+        
         <form id="admissionForm">
+          
           <div class="mb-3">
-            <label for="studentName" class="form-label">Student Name</label>
-            <input type="text" class="form-control" id="studentName" placeholder="Enter student name" required>
+            <label for="studentName" class="form-label small fw-bold">Student Name</label>
+            <input type="text" class="form-control bg-dark border-secondary text-white" id="studentName" placeholder="Enter student full name" required>
           </div>
+          
           <div class="mb-3">
-            <label for="parentName" class="form-label">Parent Name</label>
-            <input type="text" class="form-control" id="parentName" placeholder="Enter parent name" required>
+            <label for="parentName" class="form-label small fw-bold">Parent Name</label>
+            <input type="text" class="form-control bg-dark border-secondary text-white" id="parentName" placeholder="Enter parent or guardian name" required>
           </div>
+          
           <div class="mb-3">
-            <label for="phoneNumber" class="form-label">Phone Number</label>
-            <input type="tel" class="form-control" id="phoneNumber" placeholder="Enter phone number" required>
+            <label for="phoneNumber" class="form-label small fw-bold">Phone Number</label>
+            <input type="tel" class="form-control bg-dark border-secondary text-white" id="phoneNumber" placeholder="e.g. +256 700 000000" required>
           </div>
+          
           <div class="mb-3">
-            <label for="classSelect" class="form-label">Class Applying For</label>
-            <select class="form-select" id="classSelect" required>
-              <option selected disabled value="">Select class</option>
-              <option>Nursery</option>
+            <label for="classSelect" class="form-label small fw-bold">Class Applying For</label>
+            <select class="form-select bg-dark border-secondary text-white" id="classSelect" required>
+              <option selected disabled value="">Click to select class tier...</option>
+              <option>Nursery Section</option>
               <option>Primary 1</option>
               <option>Primary 2</option>
               <option>Primary 3</option>
             </select>
           </div>
-          <div class="mb-3">
-            <label for="message" class="form-label">Message</label>
-            <textarea class="form-control" id="message" rows="4" placeholder="Write message"></textarea>
+          
+          <div class="mb-4">
+            <label for="message" class="form-label small fw-bold">Additional Message</label>
+            <textarea class="form-control bg-dark border-secondary text-white" id="message" rows="4" placeholder="Write any medical or health notes here..." style="resize: none;"></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary w-100 py-2" id="submitBtn">
+          <!-- Changed class utility tag to success green to match your theme -->
+          <button type="submit" class="btn btn-success w-100 py-2 fw-medium text-uppercase shadow-sm" id="submitBtn">
             <span class="spinner-border spinner-border-sm d-none" id="submitSpinner" role="status" aria-hidden="true"></span>
             <span id="submitLabel">Submit Application</span>
           </button>
 
-          <div class="alert alert-success mt-3 d-none" id="successMsg">
-            Application submitted! We'll be in touch soon.
+          <div class="alert alert-success mt-3 d-none bg-dark text-success border-success" id="successMsg">
+            ✔ Application submitted! Our registrar team will be in touch soon.
           </div>
         </form>
       </div>
     </div>
+
   </div>
 </div>
 
+<!-- Form Submission JavaScript Execution Engine -->
 <script>
   const form = document.getElementById('admissionForm');
   const submitBtn = document.getElementById('submitBtn');
@@ -123,6 +149,7 @@
   });
 </script>
 
+<!-- Secure script injection bundle -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

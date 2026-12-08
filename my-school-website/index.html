@@ -5,339 +5,393 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Green Valley Academy</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  body { font-family: 'Segoe UI', Arial, sans-serif; }
+  /* ===== CHANGE THE WHOLE SITE'S COLORS HERE ===== */
+  :root {
+    --brand:  #0d3b66;
+    --brand-2:#2a9d8f;
+    --accent: #ffc107;
+    --sky:    #4cc9f0;
+    --paper:  #f6f4ec;
+    --ink:    #1f2933;
+    --radius: 14px;
+  }
+  body { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; color: var(--ink); background: #fff; }
+  h1, h2, h3, h4, .navbar-brand { font-family: 'Fraunces', Georgia, serif; }
+  html { scroll-behavior: smooth; }
+  section[id] { scroll-margin-top: 70px; }
+
+  .navbar { background: rgba(255,255,255,.18); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,.3); transition: background .3s; }
+  .navbar.scrolled { background: var(--brand); }
+  .navbar .nav-link, .navbar-brand { color: var(--accent) !important; }
+  .navbar .nav-link:hover { color: #fff !important; }
 
   .hero-section {
-    background:
-      linear-gradient(135deg, rgba(13,59,102,0.75) 0%, rgba(27,108,168,0.6) 60%, rgba(42,157,143,0.55) 100%),
-      url('images/pexels-andromeda99-18122076.jpg');
-    background-size: cover;
-    background-position: center;
-    color: white;
-    min-height: 720px;
-    display: flex;
-    align-items: center;
+    background: linear-gradient(135deg, rgba(13,59,102,.8), rgba(42,157,143,.55)),
+      url('https://images.pexels.com/photos/30450314/pexels-photo-30450314.jpeg') center/cover;
+    color: #fff; min-height: 720px; display: flex; align-items: center;
+  }
+  .hero-section h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.1; }
+  .badge-open { background: var(--accent); color: #212529; font-weight: 600; }
+
+  .btn { border-radius: 50px; transition: transform .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+  .btn-brand { background: var(--brand-2); border-color: var(--brand-2); color: #fff; }
+  .btn-brand:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .btn-outline-brand { border-color: var(--brand-2); color: var(--brand-2); }
+  .btn-outline-brand:hover, .btn-outline-brand.active { background: var(--brand-2); border-color: var(--brand-2); color: #fff; }
+  .btn-gold { background: var(--accent); border-color: var(--accent); color: #212529; font-weight: 600; }
+  .btn-glitch:hover { text-shadow: 2px 0 red, -2px 0 cyan; animation: glitch .3s infinite; }
+  @keyframes glitch {
+    0% { transform: translate(0,0); } 25% { transform: translate(-2px,2px); }
+    50% { transform: translate(2px,-2px); } 75% { transform: translate(-2px,-2px); } 100% { transform: translate(0,0); }
   }
 
-  .badge-open {
-    background: #ffc107;
-    color: #212529;
-    font-weight: 600;
-  }
+  .band { background: var(--paper); }
+  .section-title { color: var(--brand); font-weight: 700; }
+  .section-title::after { content: ""; display: block; width: 56px; height: 4px; border-radius: 4px;
+                          background: var(--accent); margin-top: 10px; }
+  .text-center .section-title::after { margin-inline: auto; }
 
-  .stat-box {
-    padding: 30px 10px;
-    text-align: center;
-    color: white;
-    border-radius: 6px;
-  }
+  .card { border: 0; border-radius: var(--radius); box-shadow: 0 4px 18px rgba(13,59,102,.09); transition: transform .25s, box-shadow .25s; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(13,59,102,.16); }
+  .card-img-box { height: 200px; background-size: cover; background-position: center; border-radius: 10px; }
+  .card-title { color: var(--brand); font-weight: 700; }
+  .card-icon-badge { position: absolute; top: 14px; right: 14px; z-index: 2; }
 
-  .section-title {
-    color: #1b6ca8;
-    font-weight: 700;
-  }
+  .accordion { --bs-accordion-active-bg: var(--paper); --bs-accordion-active-color: var(--brand);
+               --bs-accordion-btn-focus-box-shadow: 0 0 0 .2rem rgba(42,157,143,.25); }
+  .accordion-button { font-weight: 600; }
+  .popover { --bs-popover-header-bg: var(--brand); --bs-popover-header-color: #fff; --bs-popover-border-color: var(--brand); }
 
-  .card-icon-badge {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-  }
+  .stat-box { padding: 28px 10px; text-align: center; color: #fff; border-radius: var(--radius); }
+  .stat-box h3 { font-weight: 700; margin: 0; }
 
-  footer {
-    background: #212529;
-    color: #ccc;
-  }
+  #dashboard { background: var(--brand); color: #fff; }
+  #dashboard .section-title { color: #fff; }
+  .dash-card { background: #fff; color: var(--ink); border-radius: var(--radius); padding: 22px; height: 100%; }
+  .kpi { border-left: 5px solid var(--c, var(--brand-2)); }
+  .kpi .num { font-size: 2.2rem; font-weight: 700; color: var(--brand); line-height: 1; }
+  .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .bar-row .label { width: 110px; font-size: .9rem; }
+  .bar-track { flex: 1; background: #e9edf1; border-radius: 8px; height: 22px; overflow: hidden; }
+  .bar-fill { height: 100%; width: 0; border-radius: 8px; background: var(--c, var(--brand-2)); transition: width 1.4s ease; }
+  .table > :not(caption) > * > * { padding: .7rem .5rem; }
 
-  footer a { color: #ffc107; text-decoration: none; }
+  footer { background: #14202b; color: #b8c2cc; }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
 </style>
 </head>
-<body class="bg-light">
+<body>
 
 <!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg fixed-top shadow-sm" 
-     style="background-color: rgba(255, 255, 255, 0.25) !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.35);">
-  
+<nav class="navbar navbar-expand-lg fixed-top shadow-sm">
   <div class="container">
-    <a class="navbar-brand fw-bold text-success" href="#">Green Valley Academy</a>
-    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+    <a class="navbar-brand fw-bold" href="#">Green Valley Academy</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Menu">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse justify-content-end" id="navMenu">
-      <ul class="navbar-nav gap-3 fw-medium">
-        <li class="nav-item"><a class="nav-link active text-success" href="#">Home</a></li>
-        <li class="nav-item"><a class="nav-link text-dark" href="#about">About</a></li>
-        <li class="nav-item"><a class="nav-link text-dark" href="#programs">Programs</a></li>
+      <ul class="navbar-nav gap-lg-3 fw-medium">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#programs">Programs</a></li>
+        <li class="nav-item"><a class="nav-link" href="#dashboard">Dashboard</a></li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-dark" href="#" data-bs-toggle="dropdown">More</a>
-          <ul class="dropdown-menu border-0 shadow-sm bg-white bg-opacity-75">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">More</a>
+          <ul class="dropdown-menu border-0 shadow-sm">
             <li><a class="dropdown-item" href="#">Events</a></li>
             <li><a class="dropdown-item" href="#">Gallery</a></li>
           </ul>
         </li>
-        <li class="nav-item"><a class="nav-link text-dark" href="admission.html">Apply</a></li>
-        <li class="nav-item"><a class="nav-link text-dark" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="admission.html">Apply</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
       </ul>
     </div>
   </div>
 </nav>
 
-
 <!-- HERO -->
 <section class="hero-section text-center">
   <div class="container">
-    <span class="badge badge-open rounded-pill px-3" py-2 mb-3>Admissions Open</span>
-    <h1 class="fw-bold display-5">Learning Today, Leading Tomorrow</h1>
-    <p class="lead mt-3">Green Valley Academy provides quality education, discipline and practical skills for young learners.</p>
-    
+    <span class="badge badge-open rounded-pill px-3 py-2 mb-3">Admissions Open</span>
+    <h1 class="fw-bold">Learning Today, Leading Tomorrow</h1>
+    <p class="lead mt-3 mx-auto" style="max-width:620px">Green Valley Academy provides quality education, discipline and practical skills for young learners.</p>
+    <div class="mt-4 d-flex gap-3 justify-content-center flex-wrap">
+      <a href="admission.html" class="btn btn-gold btn-lg px-4 btn-glitch">Apply now</a>
+      <a href="#programs" class="btn btn-outline-light btn-lg px-4 btn-glitch">See programs</a>
+    </div>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about" class="py-5">
+<!-- ABOUT (accordion opens from Read More) -->
+<section id="about" class="py-5 band">
   <div class="container">
-    <div class="row align-items-center g-4">
+    <div class="row align-items-center g-5">
       <div class="col-md-5">
-        <div class="bg-light rounded shadow-sm p-4 text-center">
-          <div style="background-image:url('images/pexels-krishna-kids-photography-2148372889-38407547.jpg'); background-size: cover; background-position: center; width: 100%; height: 200px;"></div>
-          <p class="text-muted mb-0">books, apples, and building blocks —<br>the little things that make a classroom</p>
+        <div class="card p-3 text-center">
+          <div class="card-img-box" style="background-image:url('images/pexels-krishna-kids-photography-2148372889-38407547.jpg')"></div>
+          <p class="text-muted mb-0 mt-3 small">Books, apples and building blocks: the little things that make a classroom.</p>
         </div>
       </div>
       <div class="col-md-7">
         <h2 class="section-title">About Our School</h2>
-        <p class="text-muted mt-3">
-          Green Valley Academy is a modern learning institution focused on academic excellence,
-          creativity, discipline and character development.
-        </p>
-        <p class="text-muted">
-          Our teachers help students discover their strengths through classroom learning,
-          practical activities, sports and technology.
-        </p>
-        <a href="#" class="btn btn-outline-success">Read More</a>
+        <p class="text-muted mt-4">Green Valley Academy is a modern learning institution focused on academic excellence, creativity, discipline and character development.</p>
+        <p class="text-muted">Our teachers help students discover their strengths through classroom learning, practical activities, sports and technology.</p>
+
+        <button class="btn btn-outline-brand" type="button" data-bs-toggle="collapse" data-bs-target="#aboutMore" aria-expanded="false" aria-controls="aboutMore">Read more</button>
+
+        <div class="collapse mt-3" id="aboutMore">
+          <div class="accordion accordion-flush shadow-sm rounded overflow-hidden" id="aboutAccordion">
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#acc1">Our mission</button></h3>
+              <div id="acc1" class="accordion-collapse collapse show" data-bs-parent="#aboutAccordion">
+                <div class="accordion-body small text-muted">To give every child a strong academic start and the practical skills to use it.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc2">Our vision</button></h3>
+              <div id="acc2" class="accordion-collapse collapse" data-bs-parent="#aboutAccordion">
+                <div class="accordion-body small text-muted">Confident, disciplined learners who grow into community leaders.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc3">Our values</button></h3>
+              <div id="acc3" class="accordion-collapse collapse" data-bs-parent="#aboutAccordion">
+                <div class="accordion-body small text-muted">Respect, honesty, curiosity and teamwork in class and on the field.</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
-<section id="programs" class="py-5 bg-light grey">
+
+<!-- PROGRAMS (View more = accordion mode: only one card open at a time) -->
+<section id="programs" class="py-5">
   <div class="container text-center">
     <h2 class="section-title">Our Learning Programs</h2>
-    <p class="text-muted mb-5">We support learners at different levels of education.</p>
+    <p class="text-muted mb-5 mt-4">We support learners at different levels of education.</p>
 
-    <div class="row g-4 justify-content-center text-start">
-      
-      
+    <div class="row g-4 justify-content-center text-start" id="programsRow">
+
+      <!-- Nursery -->
       <div class="col-md-4">
-        <div class="card h-100 shadow-sm border-0">
+        <div class="card h-100">
           <div class="card-body d-flex flex-column">
-            
-            <div style="background-image: url('images/pexels-yankrukov-8613118.jpg'); background-size: cover; background-position: center; width: 100%; height: 200px;" class="rounded"></div>
-            
-            <h5 class="card-title text-success mt-3 fw-bold">Nursery Section</h5>
+            <div class="card-img-box" style="background-image:url('images/pexels-yankrukov-8613118.jpg')"></div>
+            <h5 class="card-title mt-3">Nursery Section</h5>
             <p class="card-text text-muted small">A friendly environment where young children learn through play, stories, songs and guided activities.</p>
-            
-          
-            <button class="btn btn-sm btn-outline-success mt-auto align-self-start collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#nurseryCollapseBox" aria-expanded="false" aria-controls="nurseryCollapseBox">
-              View More
-            </button>
-            
-            
-            <div id="nurseryCollapseBox" class="collapse mt-3">
-              <div class="p-3 bg-white rounded border small text-muted shadow-inner">
-                <ul class="mb-0 ps-3">
-                  <li class="mb-2">Children go for Swimming Every Friday After Classes.</li>
-                  <li class="mb-2">Children Also Learn Other Skills Like Reading And Creative Writing.</li>
-                  <li>We Teach Them Other Things Like Cattle Farming.</li>
-                </ul>
-              </div>
+            <div class="d-flex gap-2 mt-auto flex-wrap">
+              <button class="btn btn-sm btn-outline-brand" type="button" data-bs-toggle="collapse" data-bs-target="#nurseryMore" aria-expanded="false">View more</button>
+              <button class="btn btn-sm btn-brand" type="button" data-bs-toggle="popover" data-bs-title="Nursery at a glance" data-bs-content="Ages 3 to 5. Small classes, play-based learning and a trained caregiver in every room.">Learn more</button>
+            </div>
+            <div id="nurseryMore" class="collapse mt-3" data-bs-parent="#programsRow">
+              <ul class="small text-muted ps-3 mb-0">
+                <li class="mb-2">Swimming every Friday after classes.</li>
+                <li class="mb-2">Reading and creative writing.</li>
+                <li>Hands-on skills such as cattle farming.</li>
+              </ul>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 2. PRIMARY SECTION CARD -->
+      <!-- Primary -->
       <div class="col-md-4">
-        <div class="card h-100 shadow-sm position-relative border-0">
+        <div class="card h-100 position-relative">
           <span class="badge bg-danger card-icon-badge">New</span>
           <div class="card-body d-flex flex-column">
-            <div style="background-image: url('images/pexels-kimmi-jun-201206578-18506736.jpg'); background-size: cover; background-position: center; width: 100%; height: 200px;" class="rounded"></div>
-            
-            <h5 class="card-title text-success mt-3 fw-bold">Primary Section</h5>
+            <div class="card-img-box" style="background-image:url('images/pexels-kimmi-jun-201206578-18506736.jpg')"></div>
+            <h5 class="card-title mt-3">Primary Section</h5>
             <p class="card-text text-muted small">Strong academic foundation in English, Mathematics, Science, Social Studies and practical skills.</p>
-            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#mylove">learn more 
-            </button>
-            <div class="modal"id="mylove">
-              <div class="modal-dialog">
-                <div class="modal-content">
-                  <div class="modal-header">
-                    <h4 class="modal-title">You need to know this</h4>
-                    <button type ="button" class="btn-close" data-bs-dismiss="model"></button>
-                  </div>
-                  <div class="modal-body">
-                    We increase our school fees every 2 terms in addition every student must come with a ream of papers,12 dozens of books and every student must come at school at 7:30am in the morning.
-                  </div>
-                  <div class="modal-footer">
-                    <button type="button"class="btn btn-danger"data-bs-dismiss="modal">close</button>
-                  </div>
-                </div>
-              </div>
+            <div class="d-flex gap-2 mt-auto flex-wrap">
+              <button class="btn btn-sm btn-outline-brand" type="button" data-bs-toggle="collapse" data-bs-target="#primaryMore" aria-expanded="false">View more</button>
+              <button class="btn btn-sm btn-brand" type="button" data-bs-toggle="popover" data-bs-title="Primary at a glance" data-bs-content="Classes 1 to 7. English, Maths, Science and Social Studies, plus weekly practical lessons.">Learn more</button>
+              <button type="button" class="btn btn-sm btn-gold" data-bs-toggle="modal" data-bs-target="#mylove">Fees &amp; rules</button>
             </div>
-            
-            <!-- <a href="#" class="btn btn-sm btn-outline-success mt-auto align-self-start">Learn More</a> -->
+            <div id="primaryMore" class="collapse mt-3" data-bs-parent="#programsRow">
+              <ul class="small text-muted ps-3 mb-0">
+                <li class="mb-2">Termly assessments with parent feedback.</li>
+                <li class="mb-2">Sports, music and school clubs.</li>
+                <li>Homework support after class.</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- 3. COMPUTER LESSONS SECTION CARD -->
+      <!-- Computer -->
       <div class="col-md-4">
-        <div class="card h-100 shadow-sm border-0">
+        <div class="card h-100">
           <div class="card-body d-flex flex-column">
-            <!-- Video Presentation Component Block -->
-            <video width="100%" height="200" autoplay muted loop playsinline style="object-fit: cover; border-radius: 6px;">
+            <video width="100%" height="200" autoplay muted loop playsinline style="object-fit:cover;border-radius:10px;">
               <source src="images/5892367-uhd_3840_2160_30fps.mp4" type="video/mp4">
             </video>
-            
-            <h5 class="card-title text-success mt-3 fw-bold">Computer Lessons</h5>
+            <h5 class="card-title mt-3">Computer Lessons</h5>
             <p class="card-text text-muted small">Students learn basic computer use, typing, internet safety and beginner coding.</p>
-            
-            <!-- Ongoing Loader Layout Utility Alignment Block -->
-            <div class="mt-auto pt-2 text-muted small d-flex align-items-center gap-2">
-              <div class="spinner-border spinner-border-sm text-success" role="status"></div>
-              <span>Enrollment ongoing</span>
+            <div class="d-flex gap-2 mt-auto flex-wrap align-items-center">
+              <button class="btn btn-sm btn-outline-brand" type="button" data-bs-toggle="collapse" data-bs-target="#computerMore" aria-expanded="false">View more</button>
+              <button class="btn btn-sm btn-brand" type="button" data-bs-toggle="popover" data-bs-title="Computer lab" data-bs-content="One computer for every two students, with supervised internet and a weekly coding hour.">Learn more</button>
+              <span class="text-muted small d-flex align-items-center gap-2 ms-1">
+                <span class="spinner-border spinner-border-sm text-success" role="status"></span>Enrollment ongoing
+              </span>
+            </div>
+            <div id="computerMore" class="collapse mt-3" data-bs-parent="#programsRow">
+              <ul class="small text-muted ps-3 mb-0">
+                <li class="mb-2">Typing and office basics.</li>
+                <li class="mb-2">Internet safety.</li>
+                <li>Beginner coding with HTML and JavaScript.</li>
+              </ul>
             </div>
           </div>
         </div>
       </div>
-
     </div>
   </div>
 </section>
 
+<!-- Fees & rules modal -->
+<div class="modal fade" id="mylove" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0" style="border-radius:var(--radius)">
+      <div class="modal-header">
+        <h4 class="modal-title">You need to know this</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        School fees increase every 2 terms. Every student must bring a ream of paper and 12 dozen books, and arrive at school by 7:30am.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
 
-<section class="py-4">
+<!-- STATS -->
+<section class="py-4 band">
   <div class="container">
     <div class="row g-3">
-      <div class="col-6 col-md-3">
-        <div class="stat-box bg-white border">
-          <h3 class="fw-bold text-dark mb-0">25+</h3>
-          <small class="text-muted">Qualified Teachers</small>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="stat-box" style="background:#2a9d8f;">
-          <h3 class="fw-bold mb-0">800+</h3>
-          <small>Active Students</small>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="stat-box" style="background:#ffc107;color:#212529;">
-          <h3 class="fw-bold mb-0">15</h3>
-          <small>School Clubs</small>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="stat-box" style="background:#4cc9f0;">
-          <h3 class="fw-bold mb-0">98%</h3>
-          <small>Parent Satisfaction</small>
-        </div>
-      </div>
+      <div class="col-6 col-md-3"><div class="stat-box" style="background:var(--brand)"><h3>25+</h3><small>Qualified Teachers</small></div></div>
+      <div class="col-6 col-md-3"><div class="stat-box" style="background:var(--brand-2)"><h3>800+</h3><small>Active Students</small></div></div>
+      <div class="col-6 col-md-3"><div class="stat-box" style="background:var(--accent);color:#212529"><h3>15</h3><small>School Clubs</small></div></div>
+      <div class="col-6 col-md-3"><div class="stat-box" style="background:var(--sky);color:#0b2a3a"><h3>98%</h3><small>Parent Satisfaction</small></div></div>
     </div>
   </div>
 </section>
 
-<!-- ADMISSION UPDATES & PROGRESS METRICS -->
-<section class="py-5">
+<!-- DASHBOARD (sample data: replace with real numbers) -->
+<section id="dashboard" class="py-5">
   <div class="container">
-    <div class="card shadow-sm border-0 bg-white p-4">
-      <div class="card-body">
-        <h4 class="card-title fw-bold text-success mb-4">Admission Metrics & School Milestones</h4>
-        
-        <!-- Metric 1: Computer Literacy -->
-        <div class="mb-4">
-          <div class="d-flex justify-content-between small fw-medium mb-1">
-            <span class="text-muted">💻 Student Computer Literacy</span>
-            <span id="numComputer" class="fw-bold text-success">0%</span>
-          </div>
-          <div class="progress bg-light" style="height: 14px; border-radius: 6px;">
-            <!-- 🟢 FIXED: Stripped out the 'transition' style rule entirely -->
-            <div id="barComputer" class="progress-bar progress-bar-striped progress-bar-animated bg-success" 
-                 role="progressbar" 
-                 style="width: 0%;" 
-                 aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"></div>
-          </div>
-        </div>
+    <h2 class="section-title mb-4">School Dashboard</h2>
 
-        <!-- Metric 2: Teacher Deployment -->
-        <div class="mb-4">
-          <div class="d-flex justify-content-between small fw-medium mb-1">
-            <span class="text-muted">🧑‍🏫 Qualified Staff Deployment</span>
-            <span id="numStaff" class="fw-bold text-info">0%</span>
-          </div>
-          <div class="progress bg-light" style="height: 14px; border-radius: 6px;">
-            <!-- 🟢 FIXED: Stripped out the 'transition' style rule entirely -->
-            <div id="barStaff" class="progress-bar progress-bar-striped progress-bar-animated bg-info" 
-                 role="progressbar" 
-                 style="width: 0%;" 
-                 aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-          </div>
-        </div>
+    <div class="row g-3 mb-3">
+      <div class="col-6 col-lg-3"><div class="dash-card kpi" style="--c:var(--brand-2)"><div class="num" data-count="800">0</div><small class="text-muted">Students enrolled</small></div></div>
+      <div class="col-6 col-lg-3"><div class="dash-card kpi" style="--c:var(--accent)"><div class="num" data-count="25">0</div><small class="text-muted">Teachers</small></div></div>
+      <div class="col-6 col-lg-3"><div class="dash-card kpi" style="--c:var(--sky)"><div class="num" data-count="128">0</div><small class="text-muted">Applications this term</small></div></div>
+      <div class="col-6 col-lg-3"><div class="dash-card kpi" style="--c:#e76f51"><div class="num" data-count="15">0</div><small class="text-muted">Open seats</small></div></div>
+    </div>
 
-        <!-- Metric 3: Seats Remaining -->
-        <div class="mb-4">
-          <div class="d-flex justify-content-between small fw-medium mb-1">
-            <span class="text-muted">🚨 Available Admission Vacancies</span>
-            <span id="numSeats" class="fw-bold text-warning">0%</span>
-          </div>
-          <div class="progress bg-light" style="height: 14px; border-radius: 6px;">
-            <!-- 🟢 FIXED: Stripped out the 'transition' style rule entirely -->
-            <div id="barSeats" class="progress-bar progress-bar-striped progress-bar-animated bg-warning" 
-                 role="progressbar" 
-                 style="width: 0%;" 
-                 aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"></div>
-          </div>
+    <div class="row g-3 mb-3">
+      <div class="col-lg-6">
+        <div class="dash-card">
+          <h5 class="fw-bold mb-4" style="color:var(--brand)">Admission metrics</h5>
+          <div class="bar-row"><span class="label">Computer literacy</span><div class="bar-track"><div class="bar-fill" data-bar="92" style="--c:var(--brand-2)"></div></div><b class="small" data-pct="92">0%</b></div>
+          <div class="bar-row"><span class="label">Staff deployment</span><div class="bar-track"><div class="bar-fill" data-bar="100" style="--c:var(--sky)"></div></div><b class="small" data-pct="100">0%</b></div>
+          <div class="bar-row mb-0"><span class="label">Vacancies left</span><div class="bar-track"><div class="bar-fill" data-bar="15" style="--c:var(--accent)"></div></div><b class="small" data-pct="15">0%</b></div>
         </div>
-
-        <a href="admission.html" class="btn btn-success text-white px-4 py-2 fw-medium text-uppercase shadow-sm">Apply For Admission</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="dash-card">
+          <h5 class="fw-bold mb-4" style="color:var(--brand)">Students per section</h5>
+          <div class="bar-row"><span class="label">Nursery</span><div class="bar-track"><div class="bar-fill" data-bar="26" style="--c:var(--accent)"></div></div><b class="small" data-pct="210" data-plain>0</b></div>
+          <div class="bar-row"><span class="label">Primary</span><div class="bar-track"><div class="bar-fill" data-bar="52" style="--c:var(--brand-2)"></div></div><b class="small" data-pct="420" data-plain>0</b></div>
+          <div class="bar-row mb-0"><span class="label">Computer club</span><div class="bar-track"><div class="bar-fill" data-bar="21" style="--c:var(--sky)"></div></div><b class="small" data-pct="170" data-plain>0</b></div>
+        </div>
       </div>
     </div>
+
+    <div class="dash-card">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+        <h5 class="fw-bold m-0" style="color:var(--brand)">Recent applications</h5>
+        <div class="btn-group btn-group-sm" id="appFilter">
+          <button class="btn btn-outline-brand active" data-f="all">All</button>
+          <button class="btn btn-outline-brand" data-f="Pending">Pending</button>
+          <button class="btn btn-outline-brand" data-f="Approved">Approved</button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead><tr><th>Student</th><th>Section</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody id="appRows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <a href="admission.html" class="btn btn-gold px-4 mt-4">Apply for admission</a>
   </div>
 </section>
 
+<footer class="py-4 text-center small">
+  &copy; 2026 Green Valley Academy &middot; <a href="contact.html">Contact us</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-  window.addEventListener('DOMContentLoaded', function () {
-    // 1. Establish your global time clock variables
-    var currentTick = 0;
-    var totalDurationTicks = 100; // 100 steps from 0 to 100%
+  // Popovers on every "Learn more" button
+  document.querySelectorAll('[data-bs-toggle="popover"]').forEach(el => new bootstrap.Popover(el, { trigger: 'focus', placement: 'top' }));
 
-    // 2. Set up a single interval loop engine
-    // 120ms gap * 100 ticks = exactly 12,000ms (12 seconds)
-    var schoolTimer = setInterval(function () {
-      currentTick = currentTick + 1;
+  // Navbar turns solid on scroll
+  const nav = document.querySelector('.navbar');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 60);
+  onScroll(); window.addEventListener('scroll', onScroll);
 
-      // 3. MATH CALCULATIONS: Scale the movement perfectly to each certain score
-      var computerProgress = Math.round((currentTick / totalDurationTicks) * 92);
-      var staffProgress = Math.round((currentTick / totalDurationTicks) * 100);
-      var seatsProgress = Math.round((currentTick / totalDurationTicks) * 15);
-
-      // 4. VISUAL EXECUTION: Update numbers and bar widths together instantly
-      if (currentTick <= totalDurationTicks) {
-        // Update Student Literacy Metrics
-        document.getElementById('numComputer').innerText = computerProgress + '%';
-        document.getElementById('barComputer').style.width = computerProgress + '%';
-
-        // Update Staff Deployment Metrics
-        document.getElementById('numStaff').innerText = staffProgress + '%';
-        document.getElementById('barStaff').style.width = staffProgress + '%';
-
-        // Update Room Vacancies Metrics
-        document.getElementById('numSeats').innerText = seatsProgress + '%';
-        document.getElementById('barSeats').style.width = seatsProgress + '%';
-      }
-
-      // 5. BREAK RULE: Stop everything safely at the exact same millisecond
-      if (currentTick >= totalDurationTicks) {
-        clearInterval(schoolTimer);
-      }
-    }, 120); // 120 milliseconds loop speed
+  // Dashboard data
+  const apps = [
+    ['Amina K.', 'Nursery', '04 Dec', 'Approved'],
+    ['Brian O.', 'Primary', '05 Dec', 'Pending'],
+    ['Cynthia M.', 'Computer', '06 Dec', 'Approved'],
+    ['David N.', 'Primary', '07 Dec', 'Pending'],
+    ['Esther W.', 'Nursery', '08 Dec', 'Pending']
+  ];
+  const rows = document.getElementById('appRows');
+  function drawRows(f) {
+    rows.innerHTML = apps.filter(a => f === 'all' || a[3] === f).map(a =>
+      `<tr><td class="fw-medium">${a[0]}</td><td>${a[1]}</td><td>${a[2]}</td>
+       <td><span class="badge ${a[3] === 'Approved' ? 'bg-success' : 'bg-warning text-dark'}">${a[3]}</span></td></tr>`).join('');
+  }
+  drawRows('all');
+  document.getElementById('appFilter').addEventListener('click', e => {
+    if (!e.target.dataset.f) return;
+    document.querySelectorAll('#appFilter .btn').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    drawRows(e.target.dataset.f);
   });
+
+  // Count-up numbers and bars play once when the dashboard scrolls into view
+  new IntersectionObserver((entries, obs) => {
+    if (!entries[0].isIntersecting) return;
+    obs.disconnect();
+    document.querySelectorAll('[data-bar]').forEach(b => b.style.width = b.dataset.bar + '%');
+    const count = (el, to, suffix) => {
+      const t0 = performance.now();
+      (function step(t) {
+        const p = Math.min((t - t0) / 1400, 1);
+        el.textContent = Math.round(to * p) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    };
+    document.querySelectorAll('[data-count]').forEach(el => count(el, +el.dataset.count, ''));
+    document.querySelectorAll('[data-pct]').forEach(el => count(el, +el.dataset.pct, el.hasAttribute('data-plain') ? '' : '%'));
+  }, { threshold: 0.2 }).observe(document.getElementById('dashboard'));
 </script>
+</body>
+</html>

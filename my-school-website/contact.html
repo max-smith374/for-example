@@ -4,98 +4,148 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact — Green Valley Academy</title>
-<!-- Secure Bootstrap 5 CDN Link -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    /* 🟢 Fixed your unclosed bracket typo here */
-    background: 
-      linear-gradient(135deg, rgba(6, 11, 19, 0.85) 0%, rgba(11, 15, 25, 0.9) 100%),
-      url('images/pexels-mikhail-nilov-7682337.jpg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    color: #ffffff;
-    min-height: 100vh;
+  :root {
+    --brand: #0d3b66;
+    --brand-2: #2a9d8f;
+    --accent: #ffc107;
+    --paper: #f6f4ec;
+    --ink: #1f2933;
+    --radius: 14px;
   }
-
-  .top-bar {
-    background-color: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  body { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; color: var(--ink); background: #fff; }
+  h1, h2, h3, h4, .navbar-brand { font-family: 'Fraunces', Georgia, serif; }
+  html { scroll-behavior: smooth; }
+  .navbar {
+    background: var(--brand);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,.3);
+    transition: background .3s;
   }
-
-  .top-bar a { color: #00f2ff; text-decoration: none; font-weight: 500; }
-  .top-bar a:hover { text-decoration: underline; }
+  .navbar.scrolled { background: var(--brand); }
+  .navbar .nav-link, .navbar-brand { color: var(--accent) !important; }
+  .navbar .nav-link:hover { color: #fff !important; }
+  .navbar .nav-link.active { color: #fff !important; }
+  .navbar-toggler-icon { filter: brightness(0) invert(1); }
+  .page-heading { padding-top: 7rem !important; }
+  .section-title { color: var(--brand); font-weight: 700; }
+  .section-title::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--accent);
+    margin: 10px auto 0;
+  }
+  .card {
+    border: 0;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 18px rgba(13,59,102,.09);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(13,59,102,.16); }
+  .card h3 { color: var(--brand); }
+  .text-brand { color: var(--brand-2) !important; }
+  .btn { border-radius: 50px; transition: transform .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+  .btn-brand { background: var(--brand-2); border-color: var(--brand-2); color: #fff; }
+  .btn-brand:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .form-control { border-radius: 10px; }
+  .form-control:focus { border-color: var(--brand-2); box-shadow: 0 0 0 .2rem rgba(42,157,143,.25); }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
 </style>
 </head>
 <body>
-<div class="top-bar py-3 sticky-top">
+<nav class="navbar navbar-expand-lg fixed-top shadow-sm">
   <div class="container">
-    <a href="index.html">&larr; Back to Green Valley Academy Home</a>
+    <a class="navbar-brand fw-bold" href="index.html">Green Valley Academy</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav gap-lg-3 fw-medium">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#programs">Programs</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#dashboard">Dashboard</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">More</a>
+          <ul class="dropdown-menu border-0 shadow-sm">
+            <li><a class="dropdown-item" href="index.html#programs">Events</a></li>
+            <li><a class="dropdown-item" href="index.html#about">Gallery</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="admission.html">Apply</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
   </div>
-</div>
+</nav>
 
-<div class="container pt-5 text-center">
-  <h1 class="fw-bold text-success" style="font-family: 'Brush Script MT', cursive; font-size: 3.5rem;">Get In Touch</h1>
-  <p class="lead text-white-50">Have a question? Reach out and our team will get back to you shortly.</p>
+<div class="container page-heading text-center">
+  <h1 class="fw-bold section-title">Get In Touch</h1>
+  <p class="lead text-muted mt-3">Have a question? Reach out and our team will get back to you shortly.</p>
 </div>
 
 <div class="container py-4">
   <div class="row align-items-stretch g-4 justify-content-center">
     <div class="col-md-4">
-      <div class="card h-100 p-4 border-secondary text-white" style="background-color: rgba(255, 255, 255, 0.08); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);">
+      <div class="card h-100 p-4">
         <div class="mb-4">
-          <strong class="text-success text-uppercase small letter-spacing">📍 Address</strong>
-          <p class="text-white-50 mb-0 mt-1">Green Valley Road, Kampala, Uganda</p>
+          <strong class="text-brand text-uppercase small">📍 Address</strong>
+          <p class="text-muted mb-0 mt-1">Green Valley Road, Kampala, Uganda</p>
         </div>
         <div class="mb-4">
-          <strong class="text-success text-uppercase small letter-spacing">📧 Email</strong>
-          <p class="text-white-50 mb-0 mt-1">info@greenvalleyacademy.com</p>
+          <strong class="text-brand text-uppercase small">📧 Email</strong>
+          <p class="text-muted mb-0 mt-1">info@greenvalleyacademy.com</p>
         </div>
         <div class="mb-4">
-          <strong class="text-success text-uppercase small letter-spacing">📞 Phone</strong>
-          <p class="text-white-50 mb-0 mt-1">+256 706548460</p>
+          <strong class="text-brand text-uppercase small">📞 Phone</strong>
+          <p class="text-muted mb-0 mt-1">+256 706548460</p>
         </div>
         <div>
-          <strong class="text-success text-uppercase small letter-spacing">🕒 Office Hours</strong>
-          <p class="text-white-50 mb-0 mt-1">Mon – Fri, 8:00 AM – 5:00 PM</p>
+          <strong class="text-brand text-uppercase small">🕒 Office Hours</strong>
+          <p class="text-muted mb-0 mt-1">Mon – Fri, 8:00 AM – 5:00 PM</p>
         </div>
       </div>
     </div>
     <div class="col-md-6">
-      <div class="card p-4 border-secondary text-white" style="background-color: rgba(255, 255, 255, 0.08); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);">
-        <h3 class="fw-bold mb-4 text-success" style="font-family: 'Brush Script MT', cursive; font-size: 2.5rem;">Contact Form</h3>
+      <div class="card p-4">
+        <h3 class="fw-bold mb-4">Contact Form</h3>
         <form id="contactForm">
           
           <div class="mb-3">
             <label for="contactName" class="form-label small fw-medium">Your Name</label>
-            <input type="text" class="form-control bg-dark border-secondary text-white" id="contactName" placeholder="Enter your name" required>
+            <input type="text" class="form-control" id="contactName" placeholder="Enter your name" required>
           </div>
           
           <div class="mb-3">
             <label for="contactEmail" class="form-label small fw-medium">Email Address</label>
-            <input type="email" class="form-control bg-dark border-secondary text-white" id="contactEmail" placeholder="Enter your email" required>
+            <input type="email" class="form-control" id="contactEmail" placeholder="Enter your email" required>
           </div>
           
           <div class="mb-3">
             <label for="contactSubject" class="form-label small fw-medium">Subject</label>
-            <input type="text" class="form-control bg-dark border-secondary text-white" id="contactSubject" placeholder="What is this about?">
+            <input type="text" class="form-control" id="contactSubject" placeholder="What is this about?">
           </div>
           
           <div class="mb-4">
             <label for="contactMessage" class="form-label small fw-medium">Message</label>
-            <textarea class="form-control bg-dark border-secondary text-white" id="contactMessage" rows="4" placeholder="Write your message here..." style="resize: none;" required></textarea>
+            <textarea class="form-control" id="contactMessage" rows="4" placeholder="Write your message here..." style="resize: none;" required></textarea>
           </div>
 
-          <button type="submit" class="btn btn-success w-100 py-2 fw-medium text-uppercase" id="sendBtn">
+          <button type="submit" class="btn btn-brand w-100 py-2 fw-medium text-uppercase" id="sendBtn">
             <span class="spinner-border spinner-border-sm d-none" id="sendSpinner" role="status" aria-hidden="true"></span>
             <span id="sendLabel">Send Message</span>
           </button>
 
-          <div class="alert alert-success mt-3 d-none bg-dark text-success border-success" id="sentMsg">
+          <div class="alert alert-success mt-3 d-none" id="sentMsg">
             ✔ Message sent! We'll reply as soon as we can.
           </div>
         </form>
@@ -127,6 +177,12 @@
     }, 1500);
   });
 </script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const nav = document.querySelector('.navbar');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 60);
+  onScroll();
+  window.addEventListener('scroll', onScroll);
+</script>
 </body>
 </html>
